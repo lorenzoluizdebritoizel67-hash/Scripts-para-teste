@@ -1,6 +1,6 @@
 -- ==================== SISTEMA DE KEY (PRIMEIRO) ====================
 local KEY_CORRETA = "157"
-local VERSAO_HUB = "v85" -- Mude aqui para v85, v86... a cada update
+local VERSAO_HUB = "v86" -- Mude aqui para v87, v88... a cada update
 local p = game.Players.LocalPlayer
 local PlayerGui = p:WaitForChild("PlayerGui")
 
@@ -1113,13 +1113,10 @@ task.spawn(function()
 		local alvoPlr, alvoHum, alvoPart = buscarAssassinoVivo()
 		if not alvoPlr or not alvoHum or not alvoPart then continue end
 
-		local arma = obterOuEquiparArma(meuChar, meuHum)
-		if not arma then continue end
-
 		local prev = preverPosicaoAssassino(alvoPlr.Character, alvoHum)
 		if not prev then continue end
 
-		-- só atira se o assassino estiver visível na tela
+		-- só continua se o assassino estiver visível na tela
 		local _, naTela = Camera:WorldToViewportPoint(alvoPart.Position)
 		if not naTela then continue end
 
@@ -1133,6 +1130,10 @@ task.spawn(function()
 				continue
 			end
 		end
+
+		-- só AGORA (assassino visível) a arma é equipada. Fora disso você equipa/desequipa à vontade.
+		local arma = obterOuEquiparArma(meuChar, meuHum)
+		if not arma then continue end
 
 		if arma.Parent ~= meuChar then
 			pcall(function() meuHum:EquipTool(arma) end)
