@@ -1573,7 +1573,7 @@ xpcall(function()
 	local autoFacaBtn = criarBtn(abaMm2, "🔪 Auto Lançar Faca: OFF", UDim2.new(0, 0, 0, 571))
 	local btnTelaFaca = criarBtn(abaMm2, "🔪 Botão na tela: Tacar a Faca: OFF", UDim2.new(0, 0, 0, 606))
 	local btnTelaKillAll = criarBtn(abaMm2, "☠️🔪 Botão na tela: Auto Kill Murder All: OFF", UDim2.new(0, 0, 0, 641))
-	local btnTelaAura = criarBtn(abaMm2, "🍴 Botão na tela: Kill Aura Murder: OFF", UDim2.new(0, 0, 0, 676))
+	local btnTelaAura = criarBtn(abaMm2, "🗡️ Botão na tela: Kill Aura Murder: OFF", UDim2.new(0, 0, 0, 676))
 	local btnMoveisAssassino = criarBtn(abaMm2, "Botões móveis (Assassino): OFF", UDim2.new(0, 0, 0, 711))
 
 	local function setKillAura(v)
